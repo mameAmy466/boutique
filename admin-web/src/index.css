@@ -2229,11 +2229,11 @@ tbody tr.row-selected {
 .login-shell .logo-mark {
   filter: none;
 }
-.login-shell .logo-mark rect {
-  fill: #fff;
-}
-.login-shell .logo-mark path {
-  stroke: var(--accent-deep);
+.login-shell .logo-mark {
+  --logo-bg-from: #fff;
+  --logo-bg-to: #fff;
+  --logo-fg: var(--accent-deep);
+  --logo-ink: #fff;
 }
 
 .login-welcome h1 {
