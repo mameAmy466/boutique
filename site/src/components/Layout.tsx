@@ -134,7 +134,7 @@ export function Layout() {
         <div className="topbar">
           <NavLink to="/" className="brand" onClick={() => setOpen(false)}>
             <Logo />
-            <span>Boutique</span>
+            <span>MyBoutique</span>
           </NavLink>
           <button
             type="button"
@@ -172,7 +172,7 @@ export function Layout() {
           <div className="footer-brand">
             <NavLink to="/" className="brand">
               <Logo />
-              <span>Boutique</span>
+              <span>MyBoutique</span>
             </NavLink>
             <p>Ventes, stocks, dépenses et équipes, dans une seule application de gestion.</p>
           </div>
@@ -204,7 +204,7 @@ export function Layout() {
           </div>
         </div>
         <div className="footer-bar">
-          <span>© {new Date().getFullYear()} Boutique. Tous droits réservés.</span>
+          <span>© {new Date().getFullYear()} MyBoutique. Tous droits réservés.</span>
           <span>Gestion commerciale multi-boutiques</span>
         </div>
       </footer>

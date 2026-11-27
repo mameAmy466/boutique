@@ -159,7 +159,7 @@ export function HomePage() {
       </section>
 
       <section className="home-why">
-        <p className="eyebrow">Pourquoi Boutique</p>
+        <p className="eyebrow">Pourquoi MyBoutique</p>
         <h2>Un quotidien de magasin, sans tableur à côté.</h2>
         <ul>
           {reasons.map((reason) => (

@@ -75,7 +75,7 @@ export function RegisterPage() {
         <div className="login-welcome">
           <div className="login-brand">
             <Logo size={36} />
-            <span>Boutique</span>
+            <span>MyBoutique</span>
           </div>
           <h1>Créer ton compte</h1>
           <p>

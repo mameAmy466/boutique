@@ -1,7 +1,7 @@
 import { useId } from 'react'
 
 /**
- * Logo Boutique : un sac de shopping marqué d'un « B ».
+ * Logo MyBoutique : un sac de shopping marqué d'un « B ».
  * Les couleurs passent par des variables CSS pour permettre les variantes
  * (ex. version inversée sur fond vert) :
  *   --logo-bg-from / --logo-bg-to : dégradé du fond

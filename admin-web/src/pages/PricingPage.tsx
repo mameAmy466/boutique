@@ -29,7 +29,7 @@ export function PricingPage() {
       <header className="pricing-header">
         <div className="login-brand">
           <Logo size={32} />
-          <span>Boutique</span>
+          <span>MyBoutique</span>
         </div>
         <Link to="/login" className="btn btn-ghost">
           Se connecter

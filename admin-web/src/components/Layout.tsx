@@ -110,7 +110,7 @@ export function ProtectedLayout() {
       <aside className="sidebar" id="app-nav">
         <div className="brand">
           <Logo />
-          Boutique
+          MyBoutique
           <button
             type="button"
             className="icon-btn sidebar-close"
@@ -179,7 +179,7 @@ export function ProtectedLayout() {
             isDashboard ? (
               <div>
                 <p className="dash-hello">Bonjour {firstName},</p>
-                <h1>Bienvenue sur Boutique</h1>
+                <h1>Bienvenue sur MyBoutique</h1>
               </div>
             ) : (
               <p className="topbar-context">{user.shop?.name ?? 'Boutique'}</p>
