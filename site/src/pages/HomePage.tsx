@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { DeviceDuo } from '../components/Devices'
 
 const stages = [
   {
@@ -57,6 +58,35 @@ const reasons = [
   { title: 'Comptes à jour', text: 'Dépenses, grand livre, résultat et bilan dans la même application.', icon: 'books' as const },
 ]
 
+const devices = [
+  {
+    key: 'vente',
+    eyebrow: 'Vente',
+    title: 'Encaissez au comptoir, depuis l’ordinateur ou le téléphone.',
+    points: [
+      'Scan du code-barres avec l’appareil photo du téléphone',
+      'Espèces, Wave, Orange Money, Free Money ou carte',
+      'Reçu partagé au client sur WhatsApp',
+      'Jamais de vente sous le prix minimum',
+    ],
+    laptop: { src: '/app/ordi-ventes.webp', alt: 'Historique des ventes sur ordinateur' },
+    phone: { src: '/app/mobile-vendre.webp', alt: 'Écran de vente de l’application mobile, avec le panier' },
+  },
+  {
+    key: 'stock',
+    eyebrow: 'Stock',
+    title: 'Suivez le stock en rayon, téléphone en main.',
+    points: [
+      'Alertes de stock bas et de rupture',
+      'Inventaire saisi directement dans les rayons',
+      'Réception des lots avec calcul du prix minimum',
+      'Les mêmes chiffres sur l’ordinateur et sur le téléphone',
+    ],
+    laptop: { src: '/app/ordi-stock.webp', alt: 'Lots en stock sur ordinateur' },
+    phone: { src: '/app/mobile-stock.webp', alt: 'Stock par produit dans l’application mobile' },
+  },
+]
+
 export function HomePage() {
   const tiltRef = useRef<HTMLDivElement>(null)
 
@@ -109,7 +139,10 @@ export function HomePage() {
           <div className="hero-stage">
             <div className="hero-tilt" ref={tiltRef}>
               <div className="hero-float">
-                <img src="/app/dashboard.png" alt="Tableau de bord de l’application" />
+                <DeviceDuo
+                  laptop={{ src: '/app/ordi-tableau-de-bord.webp', alt: 'Tableau de bord MyBoutique sur ordinateur' }}
+                  phone={{ src: '/app/mobile-accueil.webp', alt: 'Accueil de l’application mobile MyBoutique' }}
+                />
               </div>
             </div>
           </div>
@@ -134,6 +167,36 @@ export function HomePage() {
             Continuer
           </Link>
         </div>
+      </section>
+
+      <section className="home-devices" id="application-mobile">
+        <div className="home-devices-head">
+          <p className="eyebrow">Ordinateur et téléphone</p>
+          <h2>Vos ventes et votre stock, partout dans la boutique.</h2>
+          <p>
+            L’administration sur ordinateur, l’application MyBoutique sur Android et iPhone : les mêmes ventes, le
+            même stock, mis à jour en temps réel.
+          </p>
+          <ul className="platforms" aria-label="Plateformes disponibles">
+            <li>Ordinateur</li>
+            <li>Android</li>
+            <li>iPhone</li>
+          </ul>
+        </div>
+        {devices.map((d, i) => (
+          <div key={d.key} className={`device-row${i % 2 ? ' device-row-reverse' : ''}`}>
+            <DeviceDuo laptop={d.laptop} phone={d.phone} />
+            <div className="device-copy">
+              <p className="eyebrow">{d.eyebrow}</p>
+              <h3>{d.title}</h3>
+              <ul>
+                {d.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
       </section>
 
       <section className="sheet">
