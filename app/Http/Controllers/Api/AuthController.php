@@ -21,7 +21,7 @@ class AuthController extends Controller
     /**
      * Public self-service signup from the pricing page: one call creates
      * the organization, its first shop, the owner's super_admin account and
-     * a 15-day trial subscription on the plan they picked, then logs them
+     * a 10-day trial subscription on the plan they picked, then logs them
      * straight in — mirroring login()'s response shape so the frontend can
      * treat "just registered" and "just logged in" identically.
      */
@@ -70,7 +70,7 @@ class AuthController extends Controller
                 'organization_id' => $organization->id,
                 'plan_id' => $plan->id,
                 'status' => Subscription::STATUS_TRIAL,
-                'trial_ends_at' => now()->addDays(15)->toDateString(),
+                'trial_ends_at' => now()->addDays(10)->toDateString(),
             ]);
 
             $superAdminRole = Role::firstOrCreate(['slug' => Role::SUPER_ADMIN], ['name' => Role::SUPER_ADMIN]);

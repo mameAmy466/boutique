@@ -50,7 +50,7 @@ class RegistrationTest extends TestCase
         $subscription = $organization->currentSubscription();
         $this->assertSame(Subscription::STATUS_TRIAL, $subscription->status);
         $this->assertSame(Plan::CODE_PRO, $subscription->plan->code);
-        $this->assertSame(now()->addDays(15)->toDateString(), $subscription->trial_ends_at->toDateString());
+        $this->assertSame(now()->addDays(10)->toDateString(), $subscription->trial_ends_at->toDateString());
 
         // The returned token must actually authenticate.
         $me = $this->withHeader('Authorization', "Bearer {$response->json('token')}")->getJson('/api/me');
