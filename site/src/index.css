@@ -1093,3 +1093,13 @@ h1 {
   .device-phone { border-radius: 22px; padding: 4px; }
   .device-phone-screen { border-radius: 18px; }
 }
+
+.trial-banner {
+  margin: 14px 0 4px;
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #e1efea;
+  color: #0f4a3c;
+}
+.trial-banner strong { color: var(--accent); }

@@ -27,15 +27,6 @@ function WhatsAppIcon() {
   )
 }
 
-function MailIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" strokeWidth="1.6" />
-      <path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.6" />
-    </svg>
-  )
-}
-
 function PhoneIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -125,7 +116,6 @@ export function Layout() {
     <div className="site">
       <header className="site-header">
         <div className="utility">
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
           <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>
           <Link className="utility-cta" to="/tarifs">
             Abonnez-vous
@@ -193,9 +183,6 @@ export function Layout() {
             <div className="footer-follow">
               <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp">
                 <WhatsAppIcon />
-              </a>
-              <a href={`mailto:${CONTACT.email}`} aria-label="E-mail">
-                <MailIcon />
               </a>
               <a href={CONTACT.phoneHref} aria-label="Téléphone">
                 <PhoneIcon />

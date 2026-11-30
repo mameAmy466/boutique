@@ -242,8 +242,8 @@ export function HomePage() {
       <section className="sheet">
         <div className="sheet-side">
           <p className="eyebrow">Démo</p>
-          <h2>Ouvrez une caisse d’essai avec votre équipe.</h2>
-          <p>Un magasin d’essai pour encaisser, réceptionner un lot et lire le résultat du mois.</p>
+          <h2>10 jours d’essai gratuit avec votre équipe.</h2>
+          <p>Encaissez, réceptionnez un lot et suivez le stock sur ordinateur et sur téléphone, sans engagement.</p>
         </div>
         <div className="sheet-end">
           <p>On ouvre l’accès avec vous, sur vos boutiques et votre équipe.</p>
