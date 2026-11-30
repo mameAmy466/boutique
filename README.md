@@ -80,3 +80,8 @@ sont appliquées via les policies dans `app/Policies`.
 Voir `routes/api.php` pour la liste complète des endpoints. Authentification
 via `POST /api/login` (retourne un token Sanctum à envoyer en
 `Authorization: Bearer <token>`).
+
+## Application mobile
+
+L'application Android / iPhone (ventes, caisse, stock, scan des codes-barres) se trouve dans
+[`mobile/`](mobile/README.md). Elle utilise cette même API.

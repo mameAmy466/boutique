@@ -22,7 +22,7 @@ export function InvoiceReceipt({ sale, shop }: { sale: Sale; shop: Shop | null }
         </div>
       )}
       <div className="receipt-head">
-        <div className="receipt-brand">Boutique</div>
+        <div className="receipt-brand">MyBoutique</div>
         {shop && (
           <div className="receipt-shop">
             <strong>{shop.name}</strong>

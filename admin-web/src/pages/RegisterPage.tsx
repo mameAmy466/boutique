@@ -75,11 +75,11 @@ export function RegisterPage() {
         <div className="login-welcome">
           <div className="login-brand">
             <Logo size={36} />
-            <span>Boutique</span>
+            <span>MyBoutique</span>
           </div>
           <h1>Créer ton compte</h1>
           <p>
-            15 jours d'essai gratuit sur le forfait {PLAN_LABEL[form.plan_code] ?? form.plan_code}, sans engagement.
+            10 jours d'essai gratuit sur le forfait {PLAN_LABEL[form.plan_code] ?? form.plan_code}, sans engagement.
             {selectedPlan && (
               <>
                 {' '}

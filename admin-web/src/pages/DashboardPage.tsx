@@ -111,7 +111,7 @@ export function DashboardPage() {
       .catch(() => {});
   }, []);
 
-  const shopLabel = data?.shop?.name ?? 'Boutique';
+  const shopLabel = data?.shop?.name ?? 'vos boutiques';
   const year = new Date().getFullYear();
 
   const periodValue = data
@@ -216,7 +216,7 @@ export function DashboardPage() {
                 </div>
                 <div className="dash-shop-card-code">{cardCode}</div>
                 <div className="dash-shop-card-foot">
-                  <span>{user?.name ?? shopLabel}</span>
+                  <span>{user?.name ?? 'MyBoutique'}</span>
                   <span>12/{String(year).slice(-2)}</span>
                 </div>
               </div>

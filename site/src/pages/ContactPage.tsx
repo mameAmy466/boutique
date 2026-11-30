@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { CONTACT } from '../config'
-import { plans } from '../content'
+import { usePlans } from '../content'
 
 const faqs = [
   {
@@ -13,12 +13,20 @@ const faqs = [
     a: 'Le formulaire ouvre WhatsApp avec votre nom, votre téléphone et l’offre choisie. L’accès se confirme ensuite, puis la connexion se fait dans l’application.',
   },
   {
-    q: 'Wave ou Orange Money est-il branché ?',
-    a: 'Le paiement en ligne n’est pas branché. L’abonnement se confirme par WhatsApp ou par téléphone.',
+    q: 'Mes clients peuvent-ils payer par Wave ou Orange Money ?',
+    a: 'Oui pour vos clients : chaque vente peut être encaissée en espèces, Wave, Orange Money, Free Money ou carte, et le moyen de paiement est enregistré. L’abonnement, lui, se confirme par WhatsApp ou par téléphone.',
+  },
+  {
+    q: 'Y a-t-il une période d’essai ?',
+    a: 'Oui, 10 jours d’essai gratuit sur l’offre de votre choix, sans engagement.',
+  },
+  {
+    q: 'Existe-t-il une application mobile ?',
+    a: 'Oui, l’application MyBoutique pour Android et iPhone est incluse dans toutes les offres : vente, scan des codes-barres, stock et caisse.',
   },
   {
     q: 'Je gère plusieurs boutiques.',
-    a: 'Pro Max couvre jusqu’à cinq boutiques, les équipes, le tableau de bord commun et les transferts de stock.',
+    a: 'Pro et Pro Max couvrent plusieurs boutiques ; Pro Max ajoute le tableau de bord commun et les transferts de stock. Les plafonds exacts sont sur la page Tarifs.',
   },
 ]
 
@@ -31,6 +39,7 @@ function Icon({ children }: { children: ReactNode }) {
 }
 
 export function ContactPage() {
+  const plans = usePlans()
   const [params] = useSearchParams()
   const [sent, setSent] = useState<string | null>(null)
   const initialOffer = params.get('offre') ?? ''
@@ -38,7 +47,7 @@ export function ContactPage() {
 
   const offerName = useMemo(
     () => plans.find((plan) => plan.code === initialOffer)?.name ?? '',
-    [initialOffer],
+    [initialOffer, plans],
   )
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -145,18 +154,6 @@ export function ContactPage() {
                 <em>{CONTACT.phoneDisplay}</em>
               </div>
             </a>
-            <a className="detail-card" href={`mailto:${CONTACT.email}`}>
-              <span>
-                <Icon>
-                  <rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" strokeWidth="1.6" />
-                  <path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.6" />
-                </Icon>
-              </span>
-              <div>
-                <strong>E-mail</strong>
-                <em>{CONTACT.email}</em>
-              </div>
-            </a>
             <Link className="detail-card" to="/tarifs">
               <span>
                 <Icon>
@@ -179,12 +176,6 @@ export function ContactPage() {
                   stroke="currentColor"
                   strokeWidth="1.6"
                 />
-              </Icon>
-            </a>
-            <a href={`mailto:${CONTACT.email}`} aria-label="E-mail">
-              <Icon>
-                <rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" strokeWidth="1.6" />
-                <path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.6" />
               </Icon>
             </a>
             <a href={CONTACT.phoneHref} aria-label="Téléphone">

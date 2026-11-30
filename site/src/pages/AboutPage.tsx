@@ -22,15 +22,15 @@ const days = [
 const sizes = [
   {
     title: 'Simple',
-    text: 'Pour une boutique qui démarre : un point de vente, une petite équipe, une caisse et un catalogue de 500 produits. Ventes, stock et dépenses suffisent pour tenir le jour.',
+    text: 'Pour une boutique qui démarre : un point de vente, une petite équipe et une caisse. Ventes et stock suffisent pour tenir le jour, sur ordinateur comme sur téléphone.',
   },
   {
     title: 'Pro',
-    text: 'Pour une équipe qui grandit dans le même magasin : jusqu’à dix comptes et trois caisses, un catalogue plus large, les rapports avancés et l’export.',
+    text: 'Pour une équipe qui grandit : plus de comptes, de caisses et de boutiques, un catalogue plus large, les dépenses, les rapports détaillés et l’export.',
   },
   {
     title: 'Pro Max',
-    text: 'Pour plusieurs points de vente : jusqu’à cinq boutiques, trente comptes et dix caisses. Le tableau de bord commun et les transferts de stock relient les magasins.',
+    text: 'Pour plusieurs points de vente : le plus de boutiques, de comptes et de caisses. Le tableau de bord commun et les transferts de stock relient les magasins.',
   },
 ]
 
