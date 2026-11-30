@@ -17,15 +17,15 @@ export const FALLBACK_PLANS: Plan[] = [
   {
     code: 'simple',
     name: 'Simple',
-    monthly_price: 5000,
-    annual_price: 50000,
+    monthly_price: 10000,
+    annual_price: 100000,
     features: { max_shops: '1', max_users: '2', max_registers: '1', max_products: '500' },
   },
   {
     code: 'pro',
     name: 'Pro',
-    monthly_price: 15000,
-    annual_price: 150000,
+    monthly_price: 20000,
+    annual_price: 200000,
     features: {
       max_shops: '5',
       max_users: '10',

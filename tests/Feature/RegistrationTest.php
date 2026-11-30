@@ -93,7 +93,7 @@ class RegistrationTest extends TestCase
         $this->assertEqualsCanonicalizing([Plan::CODE_SIMPLE, Plan::CODE_PRO, Plan::CODE_PRO_MAX], $codes->all());
 
         $pro = collect($response->json())->firstWhere('code', Plan::CODE_PRO);
-        $this->assertEquals(15000, $pro['monthly_price']);
+        $this->assertEquals(20000, $pro['monthly_price']);
         $this->assertSame('5', $pro['features']['max_shops']);
     }
 }
